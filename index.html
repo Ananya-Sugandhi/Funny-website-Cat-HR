@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat HR – Apply for a Cat's Approval 🐾</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Floating Background Elements -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-item float-fish-1">🐟</span>
+    <span class="ambient-item float-paw-1">🐾</span>
+    <span class="ambient-item float-yarn-1">🧶</span>
+    <span class="ambient-item float-fish-2">🐠</span>
+    <span class="ambient-item float-paw-2">🐾</span>
+    <span class="ambient-item float-bell-1">🔔</span>
+    <span class="ambient-item float-coffee-1">☕</span>
+  </div>
+
+  <!-- Occasional Paw Prints Overlay Layer -->
+  <div id="paw-layer" class="paw-layer" aria-hidden="true"></div>
+
+  <!-- Celebration Confetti / Fish Layer -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Top Corporate Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="brand-home-btn" class="brand-badge" aria-label="Return to Cat HR Welcome Screen">
+        <span class="brand-paw">🐾</span>
+        <span class="brand-text">
+          <strong>CAT HR</strong>
+          <small>Dept. of Feline Judgment</small>
+        </span>
+      </button>
+
+      <nav class="stage-breadcrumbs" aria-label="Application Progress">
+        <span class="crumb is-active" data-crumb="landing">1. Lobby</span>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span class="crumb" data-crumb="interview">2. Interview</span>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span class="crumb" data-crumb="verdict">3. Verdict</span>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="secrets-pill" class="header-pill secrets-pill" title="Discover hidden clicks around the Cat HR office!" aria-label="Office secrets discovered">
+          🔍 Secrets: <span id="secrets-count">0</span>/10
+        </button>
+
+        <button type="button" id="sound-toggle-btn" class="header-pill sound-pill" aria-pressed="true" title="Toggle Cat HR sound effects">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span id="sound-status-text">Sound: ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Random Office Ticker -->
+    <div class="office-ticker" role="status" aria-live="polite">
+      <span class="ticker-tag">📢 MEOW-MO</span>
+      <span id="ticker-message" class="ticker-text">Notice: The cardboard box in Conference Room B is reserved for upper management.</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-stage">
+    <!-- Persistent Interactive Cat HR Office Stage -->
+    <section class="office-stage" id="office-stage" aria-label="Cat HR Manager Office">
+      <div class="office-room" id="office-room">
+        <!-- Office Wall Decorations & Easter Eggs -->
+        <div class="office-wall">
+          <!-- Easter Egg: Wall Clock (Click to set to 3 AM) -->
+          <button type="button" id="egg-clock" class="wall-clock office-egg" title="Check office time" aria-label="Office wall clock">
+            <span class="clock-face">
+              <span class="clock-hand-hour"></span>
+              <span class="clock-hand-min"></span>
+              <span class="clock-dot"></span>
+            </span>
+            <span id="clock-label" class="clock-label">2:15 PM</span>
+          </button>
+
+          <!-- Easter Egg: Framed Portrait -->
+          <button type="button" id="egg-frame" class="wall-frame office-egg" title="Employee of the Month" aria-label="Employee of the Month frame">
+            <span class="frame-art" id="frame-art">📦</span>
+            <span class="frame-caption" id="frame-caption">Employee of Month</span>
+          </button>
+
+          <!-- Secret Nap Mode Switch -->
+          <button type="button" id="egg-nap-btn" class="nap-switch office-egg" aria-pressed="false" title="Toggle Cat Nap Mode">
+            <span class="nap-icon">🌙</span>
+            <span class="nap-text" id="nap-btn-text">Nap Mode</span>
+          </button>
+        </div>
+
+        <!-- Cat Speech Bubble & Expression Badge -->
+        <div class="dialogue-zone">
+          <div class="expression-pill" id="expression-pill">
+            <span id="expression-emoji">😺</span>
+            <span id="expression-label">Professional Cat</span>
+          </div>
+
+          <div class="speech-bubble" id="cat-speech-bubble" role="status" aria-live="polite">
+            <p id="cat-dialogue-text">Welcome, human. Please do not sit on my keyboard.</p>
+          </div>
+        </div>
+
+        <!-- Office Stage Center: Plant + Cat HR Manager + Desk -->
+        <div class="desk-scene">
+          <!-- Easter Egg: Potted Office Plant with Peeking Cat -->
+          <button type="button" id="egg-plant" class="office-plant office-egg" title="Suspicious office fern" aria-label="Office plant">
+            <span class="peeking-cat" id="peeking-cat" aria-hidden="true">
+              <span class="peek-ears">🐱</span>
+            </span>
+            <span class="plant-leaves">🌿🍃🌱</span>
+            <span class="plant-pot">🪴</span>
+          </button>
+
+          <!-- Animated Cartoon Cat HR Manager (Inline SVG) -->
+          <div class="cat-character-wrap" id="cat-character-wrap" data-expression="neutral">
+            <!-- Floating Zzz for Nap Mode -->
+            <div class="nap-zzz" aria-hidden="true">
+              <span>Z</span><span>z</span><span>z</span>
+            </div>
+
+            <!-- Funny Reaction Pop-up FX Badge -->
+            <div id="cat-face-fx" class="cat-face-fx" aria-hidden="true" hidden>💦 GASP!</div>
+
+            <!-- Interactive Tail Easter Egg -->
+            <button type="button" id="egg-tail" class="cat-tail-btn office-egg" aria-label="Cat's tail">
+              <svg viewBox="0 0 90 100" class="cat-tail-svg" aria-hidden="true">
+                <path class="tail-stroke" d="M 18 86 C 5 64, 15 32, 42 24 C 60 18, 72 32, 62 48" fill="none" stroke="#ff9a52" stroke-width="18" stroke-linecap="round"/>
+                <path class="tail-stripe" d="M 18 86 C 5 64, 15 32, 42 24 C 60 18, 72 32, 62 48" fill="none" stroke="#e0742c" stroke-width="18" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.45"/>
+                <circle cx="62" cy="48" r="9" fill="#ffe6d0"/>
+              </svg>
+            </button>
+
+            <!-- Clickable Cat Body/Head -->
+            <button type="button" id="cat-hr-btn" class="cat-hr-btn" aria-label="Director Whiskers, the Cat HR Manager. Click to talk.">
+              <svg viewBox="0 0 260 225" class="cat-svg" role="img" aria-label="Cartoon Cat HR Manager wearing a necktie">
+                <!-- Ears -->
+                <g class="cat-ear cat-ear-left">
+                  <polygon points="56,74 42,16 104,48" fill="#ff9a52" stroke="#3d2b24" stroke-width="4" stroke-linejoin="round"/>
+                  <polygon points="60,64 52,28 92,49" fill="#ffb6c1"/>
+                </g>
+                <g class="cat-ear cat-ear-right">
+                  <polygon points="204,74 218,16 156,48" fill="#ff9a52" stroke="#3d2b24" stroke-width="4" stroke-linejoin="round"/>
+                  <polygon points="200,64 208,28 168,49" fill="#ffb6c1"/>
+                </g>
+
+                <!-- Torso & Shirt Collar -->
+                <path d="M 58 220 C 58 158, 86 142, 130 142 C 174 142, 202 158, 202 220 Z" fill="#ff9a52" stroke="#3d2b24" stroke-width="4"/>
+                <!-- White Belly Bib -->
+                <ellipse cx="130" cy="196" rx="44" ry="34" fill="#fff5eb"/>
+                <!-- Corporate Collar & Red Tie -->
+                <polygon points="104,148 130,164 114,174" fill="#ffffff" stroke="#3d2b24" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="156,148 130,164 146,174" fill="#ffffff" stroke="#3d2b24" stroke-width="3" stroke-linejoin="round"/>
+                <polygon class="cat-tie" points="124,162 136,162 142,204 130,216 118,204" fill="#ef476f" stroke="#3d2b24" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="130" cy="161" r="7" fill="#d62851" stroke="#3d2b24" stroke-width="3"/>
+
+                <!-- Head -->
+                <ellipse class="cat-head" cx="130" cy="100" rx="76" ry="62" fill="#ffa866" stroke="#3d2b24" stroke-width="4"/>
+                <!-- Forehead Stripes -->
+                <path d="M 118 42 L 122 58 M 130 40 L 130 60 M 142 42 L 138 58" stroke="#d96b27" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Cheeks / Blush -->
+                <ellipse class="cat-cheek" cx="76" cy="116" rx="12" ry="7" fill="#ff8fa3" opacity="0.65"/>
+                <ellipse class="cat-cheek" cx="184" cy="116" rx="12" ry="7" fill="#ff8fa3" opacity="0.65"/>
+
+                <!-- Eyes Container -->
+                <g class="cat-eyes">
+                  <!-- Normal / Blinking Eyes -->
+                  <g class="eyes-normal">
+                    <g class="eye-group">
+                      <ellipse cx="98" cy="94" rx="13" ry="15" fill="#ffffff" stroke="#3d2b24" stroke-width="3"/>
+                      <ellipse class="pupil" cx="99" cy="95" rx="7" ry="10" fill="#2d1e1a"/>
+                      <circle cx="102" cy="90" r="3" fill="#ffffff"/>
+                    </g>
+                    <g class="eye-group">
+                      <ellipse cx="162" cy="94" rx="13" ry="15" fill="#ffffff" stroke="#3d2b24" stroke-width="3"/>
+                      <ellipse class="pupil" cx="161" cy="95" rx="7" ry="10" fill="#2d1e1a"/>
+                      <circle cx="164" cy="90" r="3" fill="#ffffff"/>
+                    </g>
+                  </g>
+
+                  <!-- Sleepy / Tired Heavy-Lidded Eyes -->
+                  <g class="eyes-closed">
+                    <ellipse cx="98" cy="96" rx="13" ry="7" fill="#fff3e6" stroke="#3d2b24" stroke-width="3"/>
+                    <path d="M 84 96 Q 98 106 112 96" fill="none" stroke="#3d2b24" stroke-width="4" stroke-linecap="round"/>
+                    <ellipse cx="162" cy="96" rx="13" ry="7" fill="#fff3e6" stroke="#3d2b24" stroke-width="3"/>
+                    <path d="M 148 96 Q 162 106 176 96" fill="none" stroke="#3d2b24" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Happy Arc Eyes -->
+                  <g class="eyes-happy">
+                    <path d="M 84 98 Q 98 80 112 98" fill="none" stroke="#3d2b24" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M 148 98 Q 162 80 176 98" fill="none" stroke="#3d2b24" stroke-width="4.5" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Laughing > < Eyes + Tears of Joy -->
+                  <g class="eyes-laughing">
+                    <path d="M 84 86 L 108 95 L 84 104" fill="none" stroke="#3d2b24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 176 86 L 152 95 L 176 104" fill="none" stroke="#3d2b24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="laugh-tear" d="M 74 102 C 66 108, 66 118, 74 118 C 80 118, 80 108, 74 102 Z" fill="#4cc9f0" stroke="#3d2b24" stroke-width="2"/>
+                    <path class="laugh-tear" d="M 186 102 C 194 108, 194 118, 186 118 C 180 118, 180 108, 186 102 Z" fill="#4cc9f0" stroke="#3d2b24" stroke-width="2"/>
+                  </g>
+
+                  <!-- Shocked / Googly Bug-Out Eyes + Sweat Drop -->
+                  <g class="eyes-shocked">
+                    <circle cx="96" cy="92" r="19" fill="#ffffff" stroke="#3d2b24" stroke-width="3.5"/>
+                    <circle cx="99" cy="95" r="4.5" fill="#2d1e1a"/>
+                    <circle cx="164" cy="92" r="19" fill="#ffffff" stroke="#3d2b24" stroke-width="3.5"/>
+                    <circle cx="161" cy="89" r="4.5" fill="#2d1e1a"/>
+                    <path d="M 198 62 C 190 74, 192 84, 200 84 C 208 84, 210 74, 198 62 Z" fill="#4cc9f0" stroke="#3d2b24" stroke-width="2.5"/>
+                  </g>
+
+                  <!-- Dramatic Starry Eyes -->
+                  <g class="eyes-dramatic">
+                    <circle cx="98" cy="94" r="16" fill="#2d1e1a" stroke="#3d2b24" stroke-width="3"/>
+                    <text x="86" y="102" font-size="22">⭐</text>
+                    <circle cx="162" cy="94" r="16" fill="#2d1e1a" stroke="#3d2b24" stroke-width="3"/>
+                    <text x="150" y="102" font-size="22">⭐</text>
+                  </g>
+
+                  <!-- Derpy Confused Eyes (One Giant, One Tiny Squint) -->
+                  <g class="eyes-confused">
+                    <circle cx="96" cy="92" r="18" fill="#ffffff" stroke="#3d2b24" stroke-width="3"/>
+                    <circle cx="101" cy="96" r="5.5" fill="#2d1e1a"/>
+                    <ellipse cx="162" cy="96" rx="13" ry="6" fill="#ffffff" stroke="#3d2b24" stroke-width="3"/>
+                    <circle cx="158" cy="96" r="3.5" fill="#2d1e1a"/>
+                    <path d="M 80 70 Q 96 60 112 72" fill="none" stroke="#3d2b24" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="148" y1="82" x2="178" y2="80" stroke="#3d2b24" stroke-width="4" stroke-linecap="round"/>
+                    <text x="192" y="64" font-size="24" font-weight="bold" fill="#ef476f">?</text>
+                  </g>
+
+                  <!-- Suspicious Side-Eye & Monocle -->
+                  <g class="eyes-suspicious">
+                    <ellipse cx="98" cy="96" rx="13" ry="9" fill="#ffffff" stroke="#3d2b24" stroke-width="3"/>
+                    <circle cx="105" cy="96" r="5" fill="#2d1e1a"/>
+                    <ellipse cx="162" cy="96" rx="13" ry="9" fill="#ffffff" stroke="#3d2b24" stroke-width="3"/>
+                    <circle cx="169" cy="96" r="5" fill="#2d1e1a"/>
+                    <circle cx="162" cy="96" r="17" fill="rgba(255, 238, 173, 0.25)" stroke="#d49a2a" stroke-width="3"/>
+                    <line x1="82" y1="80" x2="114" y2="85" stroke="#3d2b24" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="178" y1="78" x2="146" y2="85" stroke="#3d2b24" stroke-width="4.5" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Angry / Fired Squint Eyes -->
+                  <g class="eyes-annoyed">
+                    <ellipse cx="98" cy="96" rx="12" ry="9" fill="#ffffff" stroke="#3d2b24" stroke-width="3"/>
+                    <circle cx="98" cy="96" r="5" fill="#2d1e1a"/>
+                    <ellipse cx="162" cy="96" rx="12" ry="9" fill="#ffffff" stroke="#3d2b24" stroke-width="3"/>
+                    <circle cx="162" cy="96" r="5" fill="#2d1e1a"/>
+                    <line x1="80" y1="76" x2="116" y2="88" stroke="#3d2b24" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="180" y1="76" x2="144" y2="88" stroke="#3d2b24" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Heart / Sparkle Approval Eyes -->
+                  <g class="eyes-approval">
+                    <text x="82" y="103" font-size="26">💖</text>
+                    <text x="146" y="103" font-size="26">💖</text>
+                  </g>
+                </g>
+
+                <!-- Nose -->
+                <polygon points="124,108 136,108 130,116" fill="#ff6b8b" stroke="#3d2b24" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Mouth Variations -->
+                <g class="cat-mouths">
+                  <path class="mouth-normal" d="M 118 122 Q 124 128 130 119 Q 136 128 142 122" fill="none" stroke="#3d2b24" stroke-width="3.5" stroke-linecap="round"/>
+                  <g class="mouth-open">
+                    <path d="M 118 120 Q 124 126 130 118 Q 136 126 142 120" fill="none" stroke="#3d2b24" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="130" cy="129" rx="10" ry="8" fill="#ef476f" stroke="#3d2b24" stroke-width="2.5"/>
+                  </g>
+                  <g class="mouth-blep">
+                    <path d="M 118 121 Q 124 127 130 119 Q 136 127 142 121" fill="none" stroke="#3d2b24" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M 124 124 C 124 139, 138 139, 138 124 Z" fill="#ff758f" stroke="#3d2b24" stroke-width="2.5"/>
+                  </g>
+                  <g class="mouth-yawn">
+                    <ellipse cx="130" cy="131" rx="13" ry="15" fill="#6b1d2f" stroke="#3d2b24" stroke-width="3"/>
+                    <ellipse cx="130" cy="139" rx="8" ry="5" fill="#ff758f"/>
+                  </g>
+                  <g class="mouth-fang">
+                    <path d="M 116 124 Q 130 120 144 126" fill="none" stroke="#3d2b24" stroke-width="3.5" stroke-linecap="round"/>
+                    <polygon points="136,123 142,124 139,133" fill="#ffffff" stroke="#3d2b24" stroke-width="2"/>
+                  </g>
+                  <path class="mouth-flat" d="M 116 124 L 144 124" fill="none" stroke="#3d2b24" stroke-width="3.5" stroke-linecap="round"/>
+                  <ellipse class="mouth-shocked" cx="130" cy="129" rx="10" ry="13" fill="#3d2b24"/>
+                </g>
+
+                <!-- Whiskers -->
+                <g class="cat-whiskers" stroke="#3d2b24" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="40" y1="98" x2="72" y2="104"/>
+                  <line x1="36" y1="112" x2="71" y2="112"/>
+                  <line x1="42" y1="126" x2="73" y2="120"/>
+                  <line x1="220" y1="98" x2="188" y2="104"/>
+                  <line x1="224" y1="112" x2="189" y2="112"/>
+                  <line x1="218" y1="126" x2="187" y2="120"/>
+                </g>
+
+                <!-- Paws on Desk -->
+                <g class="cat-paw cat-paw-left">
+                  <ellipse cx="78" cy="212" rx="20" ry="14" fill="#fff5eb" stroke="#3d2b24" stroke-width="3.5"/>
+                  <line x1="72" y1="208" x2="72" y2="220" stroke="#3d2b24" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="84" y1="208" x2="84" y2="220" stroke="#3d2b24" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+                <g class="cat-paw cat-paw-right">
+                  <ellipse cx="182" cy="212" rx="20" ry="14" fill="#fff5eb" stroke="#3d2b24" stroke-width="3.5"/>
+                  <line x1="176" y1="208" x2="176" y2="220" stroke="#3d2b24" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="188" y1="208" x2="188" y2="220" stroke="#3d2b24" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Corporate Desk with Interactive Props -->
+          <div class="hr-desk">
+            <div class="desk-items">
+              <!-- Easter Egg: Office Computer -->
+              <button type="button" id="egg-computer" class="desk-item desk-computer office-egg" title="CatBook Pro HR Terminal" aria-label="Office computer">
+                <span class="monitor-screen">
+                  <span class="screen-text" id="computer-screen-text">HR.exe</span>
+                </span>
+                <span class="monitor-stand"></span>
+              </button>
+
+              <!-- Easter Egg: Fish Stationery -->
+              <button type="button" id="egg-fish" class="desk-item desk-fish office-egg" title="Fish-shaped stapler & stationery" aria-label="Fish stationery">
+                🐟
+              </button>
+
+              <!-- Nameplate -->
+              <div class="desk-nameplate" title="Supreme HR Authority">
+                <span>DIRECTOR WHISKERS</span>
+                <small>CHIEF JUDGMENT OFFICER</small>
+              </div>
+
+              <!-- Easter Egg: Office Documents -->
+              <button type="button" id="egg-docs" class="desk-item desk-docs office-egg" title="Confidential cat memos" aria-label="Office documents">
+                📄📑
+              </button>
+
+              <!-- Easter Egg: Coffee Cup -->
+              <button type="button" id="egg-coffee" class="desk-item desk-coffee office-egg" title="Warm beverage" aria-label="Office coffee cup">
+                <span class="coffee-steam">♨️</span>
+                <span class="coffee-mug">☕</span>
+              </button>
+            </div>
+            <div class="desk-surface"></div>
+          </div>
+        </div>
+
+        <!-- Cat Voice Noise Soundboard -->
+        <div class="cat-voice-bar" aria-label="Cat HR Quick Voice Noises">
+          <span class="voice-bar-label">🎙️ Cat Noises:</span>
+          <button type="button" class="voice-chip" data-voice-mood="fired">😾 "You're Fired!"</button>
+          <button type="button" class="voice-chip" data-voice-mood="hired">😻 "You're Hired!"</button>
+          <button type="button" class="voice-chip" data-voice-mood="school">🎒 "Go to School!"</button>
+          <button type="button" class="voice-chip" data-voice-mood="tired">😴 "I'm Tired..."</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Interactive Views -->
+    <div class="views-container">
+      <!-- VIEW 1: LANDING PAGE -->
+      <section id="view-landing" class="view-panel is-active" aria-labelledby="landing-heading">
+        <div class="hero-card">
+          <div class="badge-pill">🏢 OFFICIAL CORPORATE PORTAL — MEOW DIVISION</div>
+          <h1 id="landing-heading" class="hero-title">WELCOME TO CAT HR 🐾</h1>
+          <p class="hero-subtitle">Where humans apply, cats judge, and snacks determine your career.</p>
+
+          <div class="cta-row">
+            <button type="button" id="btn-apply" class="btn btn-primary btn-bounce">
+              APPLY FOR A JOB 🐾
+            </button>
+            <button type="button" id="btn-about" class="btn btn-secondary">
+              MEOW ABOUT US
+            </button>
+            <button type="button" id="btn-disturb" class="btn btn-warning">
+              DISTURB THE HR MANAGER
+            </button>
+          </div>
+
+          <p class="hint-line">
+            💡 <em>Tip:</em> Pet (click) Director Whiskers or explore items on the desk for hidden cat secrets!
+          </p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: THE INTERVIEW ROOM -->
+      <section id="view-interview" class="view-panel" aria-labelledby="interview-heading" hidden>
+        <div id="interview-start" class="card-panel interview-card" style="text-align: center;">
+          <div class="badge-pill">🐾 CAT HR INTERVIEW</div>
+          <h2 id="interview-heading" class="section-title">READY FOR YOUR FELINE EVALUATION?</h2>
+          <p class="section-desc">No resume required. Director Whiskers will ask each question personally.</p>
+          <button type="button" id="btn-start-interview" class="btn btn-primary btn-bounce">
+            CLICK HERE TO START INTERVIEW 🐾
+          </button>
+        </div>
+
+        <div id="interview-content" class="card-panel interview-card" hidden>
+          <div class="interview-top">
+            <span class="section-tag" id="question-counter">QUESTION 1 OF 10</span>
+            <div class="interview-top-right">
+              <span class="section-tag fatigue-tag" title="After 15 interviews, the cat gets tired!">
+                📋 Interviews: <strong id="interview-count-badge">0</strong>/15
+              </span>
+              <button type="button" id="btn-ask-again" class="btn btn-secondary btn-xs" title="Have the cat read the question aloud again">
+                🔊 Ask Again
+              </button>
+              <button type="button" id="btn-restart-mid" class="btn btn-ghost btn-xs">↺ Restart</button>
+            </div>
+          </div>
+
+          <h2 class="section-title">THE INTERVIEW BEGINS. BEHAVE YOURSELF.</h2>
+
+          <div class="progress-track interview-progress" aria-label="Interview progress">
+            <div id="interview-progress-bar" class="progress-fill" style="width: 10%"></div>
+          </div>
+
+          <!-- Question Stage -->
+          <div id="question-stage" class="question-stage">
+            <h3 id="question-text" class="question-text">Loading feline interrogation...</h3>
+            <div id="answers-list" class="answers-list" role="radiogroup" aria-labelledby="question-text">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+
+          <!-- Reaction Stamp Overlay -->
+          <div id="paw-stamp-badge" class="paw-stamp-badge" aria-hidden="true" hidden>
+            <span id="paw-stamp-text">PAW-PROVED!</span>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" id="btn-prev-question" class="btn btn-ghost">← Previous Question</button>
+            <div class="nav-right">
+              <button type="button" id="btn-finish-now" class="btn btn-warning btn-sm" title="Submit your interview right now">
+                🏁 Submit Now
+              </button>
+              <button type="button" id="btn-next-question" class="btn btn-primary">
+                Skip Question →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: THE CAT'S DECISION -->
+      <section id="view-verdict" class="view-panel" aria-labelledby="verdict-heading" hidden>
+        <!-- Suspense Review State -->
+        <div id="verdict-suspense" class="card-panel suspense-panel">
+          <div class="suspense-spinner">🐾</div>
+          <h2 class="section-title">THE CAT IS DELIBERATING...</h2>
+          <p id="suspense-status" class="section-desc">Consulting the sacred cardboard box of destiny...</p>
+          <div class="progress-track">
+            <div id="suspense-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Final Result & Offer Letter -->
+        <div id="verdict-result" class="card-panel verdict-card" hidden>
+          <div class="verdict-stamp-wrap">
+            <div id="final-paw-stamp" class="final-paw-stamp">🐾 OFFICIAL VERDICT</div>
+          </div>
+
+          <h2 id="verdict-heading" class="verdict-headline">VERDICT LOADED</h2>
+          <p id="verdict-subtext" class="verdict-subtext"></p>
+
+          <!-- Funny Offer Letter -->
+          <article class="offer-letter" id="offer-letter">
+            <header class="offer-header">
+              <div>
+                <strong>CAT HR CORPORATION™</strong>
+                <small>Official Human Employment Certificate</small>
+              </div>
+              <span class="offer-seal">🐾</span>
+            </header>
+
+            <dl class="offer-details">
+              <div>
+                <dt>Candidate Status</dt>
+                <dd id="offer-status">—</dd>
+              </div>
+              <div>
+                <dt>Assigned Title</dt>
+                <dd id="offer-role">—</dd>
+              </div>
+              <div>
+                <dt>Compensation</dt>
+                <dd id="offer-salary">—</dd>
+              </div>
+              <div>
+                <dt>Primary Duty</dt>
+                <dd id="offer-duty">—</dd>
+              </div>
+              <div>
+                <dt>Interview Score</dt>
+                <dd id="offer-score">0 / 10 Purr-fect</dd>
+              </div>
+              <div>
+                <dt>Signed By</dt>
+                <dd>Director Whiskers, VP of Naps &amp; Knocking Things Over 🐾</dd>
+              </div>
+            </dl>
+          </article>
+
+          <div class="verdict-actions">
+            <button type="button" id="btn-download-offer" class="btn btn-secondary">
+              📥 Download Offer Letter
+            </button>
+            <button type="button" id="btn-print-offer" class="btn btn-secondary">
+              🖨️ Print Certificate
+            </button>
+            <button type="button" id="btn-share-result" class="btn btn-warning">
+              📤 SHARE YOUR RESULT
+            </button>
+            <button type="button" id="btn-wake-fatigue" class="btn btn-warning" hidden>
+              ☕ Give Cat Tuna Espresso (Reset 15-Interview Fatigue)
+            </button>
+            <button type="button" id="btn-restart-interview" class="btn btn-primary">
+              🔄 RESTART INTERVIEW
+            </button>
+          </div>
+
+          <p id="share-feedback" class="share-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MEOW ABOUT US / CREDITS MODAL -->
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close modal">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="footer-main"><strong>CAT HR © 2026 — Humans are temporary. Cats are permanent.</strong></p>
+    <p class="footer-sub">Made with paws, chaos, and zero actual hiring authority.</p>
+    <div class="footer-actions">
+      <button type="button" id="footer-sound-btn" class="footer-link-btn">🔊 Sound: ON</button>
+      <span aria-hidden="true">•</span>
+      <button type="button" id="footer-restart-btn" class="footer-link-btn">🔄 Restart Application</button>
+      <span aria-hidden="true">•</span>
+      <button type="button" id="footer-credits-btn" class="footer-link-btn">📜 Credits &amp; Rules</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
